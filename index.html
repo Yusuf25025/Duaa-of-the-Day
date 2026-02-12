@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دوعایا رۆژێ</title>
+    <style>
+        @font-face {
+            font-family: 'NotoSansArabic';
+            src: url('https://fonts.gstatic.com/s/notosansarabic/v15/fC1_iVoV7lWJx04MuyIKYldmGdcgG5A.ttf') format('truetype');
+        }
+
+        body {
+            font-family: 'NotoSansArabic', Arial, sans-serif;
+            text-align: center;
+            background: url('https://images.unsplash.com/photo-1512632578888-169bbbc64f33?q=80&w=1770&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fHx8fA%3D%3D') no-repeat center center/cover;
+            color: #f5f5f5;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            direction: rtl;
+        }
+
+        .container {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+            margin-top: 50px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+
+        h1 {
+            font-size: 24px;
+            color: #FFD700;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #FFD700;
+            padding-bottom: 10px;
+        }
+
+        #ramadan-day {
+            font-size: 18px;
+            margin-bottom: 10px;
+            opacity: 0.9;
+        }
+
+        #dua-arabic {
+            font-size: 26px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            font-weight: bold;
+        }
+
+        #dua-badini {
+            font-size: 20px;
+            line-height: 1.5;
+            color: #e0e0e0;
+            border-top: 1px dashed rgba(255, 255, 255, 0.3);
+            padding-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="ramadan-day">دوعایا رۆژا --</div>
+        <h1 id="title">دوعایا رۆژێ</h1>
+        
+        <div id="dua-arabic">لاندینگ...</div>
+        <div id="dua-badini">چەڤەڕێ بە...</div>
+    </div>
+
+    <script>
+        // Use your dad's work to fill this list
+        const duaData = {
+            1: { 
+                ar: "اللَّهُمَّ اجْعَلْ صِيَامِي فِيهِ صِيَامَ الصَّائِمِينَ وَ قِيَامِي فِيهِ قِيَامَ الْقَائِمِينَ.", 
+                ku: "خودایێ من، روژی گرتنا من ل ڤێ رۆژێ ببنە ژ وان یێن کو ب دروستی روژی دگرن." 
+            },
+            2: { 
+                ar: "اللَّهُمَّ قَرِّبْنِي فِيهِ إِلَى مَرْضَاتِكَ وَ جَنِّبْنِي فِيهِ مِنْ سَخَطِكَ وَ نَقِمَاتِكَ.", 
+                ku: "خودایێ من، من نێزیکی رەزامەندیا خۆ بکە و من ژ توڕەبوونا خۆ دویر بکە." 
+            },
+            // Add all 30 days here...
+        };
+
+        function updateDua() {
+            const now = new Date();
+            const startOfRamadan = new Date(2026, 1, 19); // Feb 19, 2026
+            
+            // Calculate Ramadan Day
+            const diffTime = now - startOfRamadan;
+            const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24)) + 1;
+
+            if (diffDays >= 1 && diffDays <= 30) {
+                const todayDua = duaData[diffDays];
+                document.getElementById("ramadan-day").innerText = `رۆژا ${diffDays} یا رەمەزانێ`;
+                document.getElementById("dua-arabic").innerText = todayDua.ar;
+                document.getElementById("dua-badini").innerText = todayDua.ku;
+            } else {
+                document.getElementById("dua-arabic").innerText = "ب خێر بێی بۆ دوعایێن رەمەزانێ";
+                document.getElementById("dua-badini").innerText = "دێ دوعا ل رۆژا ئێکێ یا رەمەزانێ دەستپێکەن.";
+            }
+        }
+
+        updateDua();
+    </script>
+</body>
+</html>
